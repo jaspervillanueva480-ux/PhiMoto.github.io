@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PHI MOTO | Motor Shop</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#f5f7fb;
+}
+
+header{
+background:#0057d8;
+color:white;
+padding:20px;
+text-align:center;
+}
+
+header h1{
+font-size:40px;
+}
+
+header p{
+color:#ff3b3b;
+font-size:18px;
+}
+
+.topbar{
+background:white;
+padding:15px;
+display:flex;
+justify-content:center;
+gap:10px;
+flex-wrap:wrap;
+box-shadow:0 2px 8px rgba(0,0,0,.1);
+}
+
+input,select{
+padding:10px;
+width:220px;
+}
+
+.btn{
+background:#0057d8;
+color:white;
+border:none;
+padding:10px 20px;
+cursor:pointer;
+}
+
+.btn:hover{
+background:#003f9e;
+}
+
+.hero{
+height:350px;
+background:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)),
+url('https://images.unsplash.com/photo-1558980394-df9d3e0ef1d5?w=1200');
+background-size:cover;
+background-position:center;
+display:flex;
+align-items:center;
+justify-content:center;
+flex-direction:column;
+color:white;
+}
+
+.category-buttons{
+display:flex;
+justify-content:center;
+gap:20px;
+padding:30px;
+flex-wrap:wrap;
+}
+
+.category-buttons button{
+padding:15px 35px;
+font-size:18px;
+background:#ff3b3b;
+color:white;
+border:none;
+cursor:pointer;
+border-radius:5px;
+}
+
+.section{
+display:none;
+padding:30px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fill,minmax(250px,1fr));
+gap:20px;
+}
+
+.card{
+background:white;
+padding:15px;
+border-radius:10px;
+box-shadow:0 2px 8px rgba(0,0,0,.15);
+}
+
+.card img{
+width:100%;
+height:180px;
+object-fit:cover;
+border-radius:10px;
+}
+
+.price{
+color:red;
+font-weight:bold;
+font-size:22px;
+margin:10px 0;
+}
+
+.buy{
+width:100%;
+padding:10px;
+background:#0057d8;
+color:white;
+border:none;
+cursor:pointer;
+}
+
+footer{
+margin-top:50px;
+background:#0057d8;
+color:white;
+text-align:center;
+padding:20px;
+}
+
+.modal{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.6);
+justify-content:center;
+align-items:center;
+}
+
+.modal-content{
+background:white;
+padding:20px;
+width:400px;
+max-height:90vh;
+overflow:auto;
+border-radius:10px;
+}
+
+.modal-content input,
+.modal-content select{
+width:100%;
+margin-bottom:10px;
+}
+
+.social{
+width:100%;
+margin-top:8px;
+padding:10px;
+border:none;
+color:white;
+cursor:pointer;
+}
+
+.google{background:#db4437;}
+.facebook{background:#1877f2;}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>PHI MOTO</h1>
+<p>Motor Shop</p>
+</header>
+
+<div class="topbar">
+<input type="text" id="search" placeholder="Search motorcycles...">
+<select>
+<option>Select Location</option>
+<option>Manila</option>
+<option>Cebu</option>
+<option>Davao</option>
+<option>Pampanga</option>
+<option>Baguio</option>
+</select>
+
+<button class="btn" onclick="openLogin()">Login / Sign Up</button>
+</div>
+
+<div class="hero">
+<h1>Find Your Dream Motorcycle</h1>
+<p>Best Motorcycles, Parts and Tools in the Philippines</p>
+</div>
+
+<div class="category-buttons">
+<button onclick="showSection('motors')">MOTORS</button>
+<button onclick="showSection('parts')">MOTOR PARTS</button>
+<button onclick="showSection('tools')">TOOLS</button>
+</div>
+
+<section id="motors" class="section">
+
+<h2>Motorcycles</h2>
+
+<div class="grid">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=800">
+<h3>Honda Click 125i</h3>
+<div class="price">₱85,000</div>
+<button class="buy" onclick="buy('Honda Click 125i')">BUY</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1609630875171-b1321377ee65?w=800">
+<h3>Yamaha NMAX</h3>
+<div class="price">₱155,000</div>
+<button class="buy" onclick="buy('Yamaha NMAX')">BUY</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=800">
+<h3>Honda ADV160</h3>
+<div class="price">₱170,000</div>
+<button class="buy" onclick="buy('Honda ADV160')">BUY</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1625047509168-a7026f36de04?w=800">
+<h3>Kawasaki Ninja ZX6R</h3>
+<div class="price">₱498,000</div>
+<button class="buy" onclick="buy('Kawasaki Ninja ZX6R')">BUY</button>
+</div>
+
+<!-- COPY THIS CARD 26 MORE TIMES -->
+<!-- Change name and price -->
+
+</div>
+</section>
+
+<section id="parts" class="section">
+<h2>Motor Parts</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>Brake Pads</h3>
+<div class="price">₱900</div>
+<button class="buy" onclick="buy('Brake Pads')">BUY</button>
+</div>
+
+<div class="card">
+<h3>Motor Battery</h3>
+<div class="price">₱3500</div>
+<button class="buy" onclick="buy('Motor Battery')">BUY</button>
+</div>
+
+<div class="card">
+<h3>Chain Set</h3>
+<div class="price">₱2500</div>
+<button class="buy" onclick="buy('Chain Set')">BUY</button>
+</div>
+
+</div>
+</section>
+
+<section id="tools" class="section">
+<h2>Tools</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>Socket Wrench Set</h3>
+<div class="price">₱1,500</div>
+<button class="buy" onclick="buy('Socket Wrench')">BUY</button>
+</div>
+
+<div class="card">
+<h3>Torque Wrench</h3>
+<div class="price">₱2,500</div>
+<button class="buy" onclick="buy('Torque Wrench')">BUY</button>
+</div>
+
+</div>
+</section>
+
+<div class="modal" id="loginModal">
+<div class="modal-content">
+
+<h2>Login</h2>
+
+<input type="email" placeholder="Email">
+
+<input type="password" placeholder="Password">
+
+<button class="btn" onclick="login()">Login</button>
+
+<button class="social google">
+Continue with Google
+</button>
+
+<button class="social facebook">
+Continue with Facebook
+</button>
+
+</div>
+</div>
+
+<div class="modal" id="orderModal">
+<div class="modal-content">
+
+<h2>Order Form</h2>
+
+<input type="text" placeholder="Full Name">
+
+<input type="text" placeholder="Driver License">
+
+<input type="text" placeholder="Address">
+
+<input type="text" placeholder="Cellphone Number">
+
+<select>
+<option>Mode of Payment</option>
+<option>Cash</option>
+<option>Credit Card</option>
+</select>
+
+<select>
+<option>Payment Type</option>
+<option>Full Payment</option>
+<option>Rent To Own</option>
+</select>
+
+<button class="btn">
+Submit Order
+</button>
+
+</div>
+</div>
+
+<footer>
+<h2>Owner: Jasper Villanueva</h2>
+<p>09232456738</p>
+</footer>
+
+<script>
+
+let isLoggedIn=false;
+
+function showSection(id){
+
+document.querySelectorAll('.section').forEach(sec=>{
+sec.style.display='none';
+});
+
+document.getElementById(id).style.display='block';
+}
+
+function openLogin(){
+document.getElementById('loginModal').style.display='flex';
+}
+
+function login(){
+
+isLoggedIn=true;
+
+alert("Successfully Logged In");
+
+document.getElementById('loginModal').style.display='none';
+}
+
+function buy(product){
+
+if(!isLoggedIn){
+
+alert("Please Login First");
+
+openLogin();
+
+return;
+}
+
+document.getElementById('orderModal').style.display='flex';
+}
+
+window.onclick=function(e){
+
+if(e.target.classList.contains('modal')){
+e.target.style.display='none';
+}
+
+}
+
+document.getElementById('search').addEventListener('keyup',function(){
+
+let value=this.value.toLowerCase();
+
+document.querySelectorAll('.card').forEach(card=>{
+
+let text=card.innerText.toLowerCase();
+
+card.style.display=text.includes(value)
+? 'block'
+: 'none';
+
+});
+
+});
+
+</script>
+
+</body>
+</html>
